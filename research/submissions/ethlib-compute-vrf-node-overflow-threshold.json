@@ -1,0 +1,51 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark",
+      "workflow": "Proved the exact threshold for the pinned EthLib definition."
+    },
+    "contributions": "Original Lean proof over the unchanged EthLib definition, prepared with AI assistance. Statement, threshold form, and proof are original to this submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x186f8FFE50FD6776A7BaEfbd79b200b884f96ACe"
+  },
+  "claim": "For every seed and UInt64 height and index, EthLib computeVrfNode succeeds exactly when height is at most 64 and index is below 2^(64-height). Outside that region the result is exactly the overflow error. At height 64 success holds exactly at index 0, and every height above 64 overflows at every index. No hypotheses are assumed.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/ethlib-compute-vrf-node-overflow-threshold.json",
+    "kind": "formal",
+    "reproduce": "Run the official hosted six-checker preflight. Selected theorem: Contribution.result, importing EthLib.Consensus.HonestVrf."
+  },
+  "kind": "lemma",
+  "limitations": "Exact characterisation of the pinned EthLib model only. It does not prove the VRF root or reveal validity, leaf secrecy, or any bound for other tree readers, and it makes no claim about heights or indices outside the UInt64 inputs.",
+  "novelty": "First exact success boundary for the pinned computeVrfNode helper of the PQ honest VRF secret tree: the ok-if-and-only-if height and index threshold, the overflow-error dichotomy, and the sharp height-64 boundary in one zero-hypothesis theorem. Search of credited records and open pull requests found no computeVrfNode or HonestVrf result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/HonestVrf.lean",
+      "relationship": "Pins the exact computeVrfNode definition proved here, unchanged. Upstream proves the node value below the bound and the root and reveal laws, but no exact success boundary or overflow dichotomy at this pin."
+    },
+    {
+      "reference": "https://github.com/ethereum/EIPs/blob/94433ac718cc93de3a0cc1ce674c019ccd4d1d5f/EIPS/eip-8530.md#randao-reveals",
+      "relationship": "EIP-8530 adds the VRF root and reveals whose secret tree computeVrfNode reads; the height and index bound keeps every leaf index inside 64 bits."
+    }
+  ],
+  "problem": "pq-evm-blueprints",
+  "provenance": {
+    "discovery_basis": "Reviewed the pinned HonestVrf definition and its upstream proofs. Search of credited submission and artifact records and open pull request titles and bodies found no computeVrfNode, HonestVrf, or VrfNode result. Neighbouring credited work covers deposit registry keys and VRF-root binding, different functions.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Pinned upstream definition predates this proof.",
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/HonestVrf.lean",
+        "relationship": "Imported definition supplies the reference semantics used unchanged in the theorem.",
+        "title": "EthLib computeVrfNode"
+      }
+    ]
+  },
+  "research_direction": "EthLib PQ consensus VRF secret tree: exact boundaries for the node reader behind the VRF root and slot reveals.",
+  "schema_version": 3,
+  "title": "Exact overflow threshold for EthLib computeVrfNode"
+}
